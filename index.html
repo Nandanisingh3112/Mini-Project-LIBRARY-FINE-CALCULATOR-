@@ -1,69 +1,400 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LIBRARY FINE CALCULATOR</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library Management System</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    margin: 0;
+    padding: 20px;
+    color: #243047;
+}
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+h1, h2 { color: #233d70; }
+.card {
+    background: white;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+input, select, button {
+    padding: 10px;
+    margin: 6px 4px 6px 0;
+    border: 1px solid #ccd3df;
+    border-radius: 6px;
+    font-size: 14px;
+}
+input, select { max-width: 100%; }
+button {
+    background: #3157a4;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+button:hover { background: #233d70; }
+.return-btn { background: #21865a; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+th, td {
+    padding: 11px 8px;
+    border-bottom: 1px solid #e2e6ed;
+    text-align: left;
+}
+th { background: #eaf0fc; }
+.message { font-weight: bold; margin-top: 12px; }
+.small { color: #657187; font-size: 14px; }
+.table-wrap { overflow-x: auto; }
+</style>
 </head>
+
 <body>
-<div class = "container">
-    <div class = "header">
-        <div class = "icon">📚</div>
-        <h1>LIBRARY FINE CALCULATOR</h1>
-        <p>Calculate your book return fine easily</p>
-    </div>
-    <div class = "form">
-        <!-- Student Name-->
-         <label for="studentName">Student Name</label>
-         <input type="text" id="studentName" placeholder="Enter Student Name">
-         <!--Book Name-->
-         <label for="bookName">Book Name</label>
-         <input type="text" id="bookName" placeholder="Enter Book Name">
-         <!--Dates-->
-         <div class ="date-container">
-            <div>
-                <label for="dueDate">Due Date</label>
-                <input type="date" id="dueDate">
-            </div>
-            <div>
-              <label for="returnDate">Return Date</label>
-                <input type="date" id="returnDate">  
-            </div>
-         </div>
-         <!--Fine per day-->
-         <label for="fineRate">Fine Per Day (₹)</label>
-         <input type="number" id="fineRate" value="5" min="0">
-         <!--Calculate Button-->
-         <button onclick="calculateFine()">Calculate Fine</button>
-         <!--Reset Button-->
-         <button class="reset-btn" onclick="resetCalculator()">Reset</button>
-    </div>
-    <!--Result-->
-    <div id="result" class="result">
-        <h2>🗒️ Fine Details</h2>
-        <p>
-            Student:
-            <span id="resultStudent">-</span>
-        </p>
-        <p>
-            Book:
-            <span id="resultBook">-</span>
-        </p>
-        <p>
-            Days Late:
-            <span id="daysLate">0</span>
-        </p>
-        <div class="fine-box">
-            <p>Total Fine</p>
-            <h3 id="fineAmount">₹0</h3>
-        </div>
-        <p id="status" class="status">No Fine</p>
-    </div>
-    <footer>
-        Library Fine Calcultor Mini Project
-    </footer>
+<div class="container">
+
+<h1>📚 Library Management System</h1>
+<p class="small">
+Manage available books, student borrowing records, returns and fines.
+</p>
+
+<!-- AVAILABLE BOOKS -->
+<div class="card">
+<h2>1. Available Books</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Book ID</th>
+<th>Book Name</th>
+<th>Author</th>
+<th>Total Copies</th>
+<th>Available</th>
+</tr>
+</thead>
+<tbody id="bookList"></tbody>
+</table>
 </div>
+</div>
+
+<!-- BORROW BOOK -->
+<div class="card">
+<h2>2. Borrow a Book</h2>
+
+<label>Student Admission No.</label><br>
+<input id="admissionNo" placeholder="e.g. GLB2026001">
+
+<label>Student Name</label><br>
+<input id="studentName" placeholder="Enter student name">
+
+<label>Select Book</label><br>
+<select id="bookSelect"></select>
+<label for="borrowDate">Borrow Date</label>
+<input type="date" id="borrowDate" required>
+
+<label for="borrowDueDate">Expected Return Date</label>
+<input type="date" id="borrowDueDate" required>
+<label for="fineRate">Fine Per Late Day (₹)</label>
+<input type="number" id="fineRate" value="5" min="0" step="0.5">
+<button onclick="borrowBook()">Borrow Book</button>
+<p id="borrowMessage" class="message"></p>
+<p class="small">Each student may borrow a maximum of 3 books at a time.</p>
+</div>
+
+<!-- CURRENT BORROWING RECORDS -->
+<div class="card">
+<h2>3. Borrowing Records</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Admission No.</th>
+<th>Student Name</th>
+<th>Book Name</th>
+<th>Borrow Date On</th>
+<th>Due Date</th>
+<th>Current Fine</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="borrowList"></tbody>
+</table>
+</div>
+</div>
+
+<!-- FINE CALCULATOR -->
+<div class="card">
+<h2>4. Return Book & Calculate Fine</h2>
+
+<label>Daily Fine Rate (₹)</label><br>
+<input type="number" id="fineRate" value="5" min="0" step="0.5">
+
+<p class="small">
+Select a borrowed book's Return button above to calculate its fine.
+</p>
+<p id="fineResult" class="message">No book selected.</p>
+</div>
+
+</div>
+
+<script>
+// Sample library inventory
+const initialBooks = [
+    { id: "B101", name: "C++ Programming", author: "E. Balagurusamy", total: 5 },
+    { id: "B102", name: "Let Us C", author: "Yashavant Kanetkar", total: 4 },
+    { id: "B103", name: "Data Structures", author: "Seymour Lipschutz", total: 3 },
+    { id: "B104", name: "Java: The Complete Reference", author: "Herbert Schildt", total: 4 },
+    { id: "B105", name: "Clean Code", author: "Robert C. Martin", total: 2 },
+    { id: "B106", name: "Computer Networks", author: "Andrew S. Tanenbaum", total: 3 },
+    { id: "B107", name: "Operating System Concepts", author: "Silberschatz", total: 3 },
+    { id: "B108", name: "Introduction to Algorithms", author: "Cormen et al.", total: 2 }
+];
+
+// Load saved data from this browser
+let books = JSON.parse(localStorage.getItem("libraryBooks"))
+    || initialBooks;
+
+let records = JSON.parse(localStorage.getItem("libraryRecords"))
+    || [];
+
+function saveData() {
+    localStorage.setItem("libraryBooks", JSON.stringify(books));
+    localStorage.setItem("libraryRecords", JSON.stringify(records));
+}
+
+function getAvailable(book) {
+    return book.total - records.filter(
+        r => r.bookId === book.id
+    ).length;
+}
+
+function renderBooks() {
+    const list = document.getElementById("bookList");
+    const select = document.getElementById("bookSelect");
+
+    list.innerHTML = "";
+    select.innerHTML = "";
+
+    books.forEach(book => {
+        const available = getAvailable(book);
+
+        list.innerHTML += `
+            <tr>
+                <td>${book.id}</td>
+                <td>${book.name}</td>
+                <td>${book.author}</td>
+                <td>${book.total}</td>
+                <td>${available}</td>
+            </tr>`;
+
+        if (available > 0) {
+            const option = document.createElement("option");
+            option.value = book.id;
+            option.textContent =
+                `${book.name} (${available} available)`;
+            select.appendChild(option);
+        }
+    });
+
+    if (select.options.length === 0) {
+        const option = document.createElement("option");
+        option.textContent = "No books available";
+        option.value = "";
+        select.appendChild(option);
+    }
+}
+
+function renderRecords() {
+    const list = document.getElementById("borrowList");
+    list.innerHTML = "";
+
+    records.forEach(record => {
+        const row = document.createElement("tr");
+
+        [
+            record.admissionNo,
+            record.studentName,
+            record.bookName,
+            record.borrowDate,
+            record.dueDate
+        ].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        const actionCell = document.createElement("td");
+        const button = document.createElement("button");
+        button.textContent = "Return";
+        button.className = "return-btn";
+        button.onclick = () => returnBook(record.id);
+
+        actionCell.appendChild(button);
+        row.appendChild(actionCell);
+        list.appendChild(row);
+    });
+}
+
+function borrowBook() {
+    const admissionNo =
+        document.getElementById("admissionNo").value.trim();
+    const studentName =
+        document.getElementById("studentName").value.trim();
+    const bookId =
+        document.getElementById("bookSelect").value;
+    const dueDate =
+        document.getElementById("borrowDueDate").value;
+
+    const message = document.getElementById("borrowMessage");
+
+    if (!admissionNo || !studentName || !bookId || !dueDate) {
+        message.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    const due = new Date(dueDate + "T00:00:00");
+
+    if (isNaN(due.getTime())) {
+        message.textContent = "Please enter a valid due date.";
+        return;
+    }
+
+    // Count active books for this student
+    const studentBooks = records.filter(
+        r => r.admissionNo.toLowerCase() === admissionNo.toLowerCase()
+    );
+
+    if (studentBooks.length >= 3) {
+        message.textContent =
+            "Limit reached! A student can borrow only 3 books at a time.";
+        return;
+    }
+
+    const book = books.find(b => b.id === bookId);
+
+    if (!book || getAvailable(book) <= 0) {
+        message.textContent = "This book is currently unavailable.";
+        return;
+    }
+
+    // Prevent duplicate borrowing of the same title
+    if (studentBooks.some(r => r.bookId === bookId)) {
+        message.textContent =
+            "This student has already borrowed this book.";
+        return;
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (due < today) {
+        message.textContent = "Due date cannot be in the past.";
+        return;
+    }
+
+    records.push({
+        id: Date.now().toString() + Math.random().toString(16).slice(2),
+        admissionNo,
+        studentName,
+        bookId: book.id,
+        bookName: book.name,
+        borrowDate: today.toLocaleDateString("en-CA"),
+        dueDate
+    });
+
+    saveData();
+    renderBooks();
+    renderRecords();
+
+    message.textContent =
+        "Book issued successfully to " + studentName + ".";
+
+    document.getElementById("admissionNo").value = "";
+    document.getElementById("studentName").value = "";
+    document.getElementById("borrowDueDate").value = "";
+}
+
+function returnBook(recordId) {
+    const record = records.find(r => r.id === recordId);
+
+    if (!record) return;
+
+    const returnDate = prompt(
+        "Enter return date (YYYY-MM-DD):",
+        new Date().toLocaleDateString("en-CA")
+    );
+
+    if (returnDate === null) return;
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(returnDate)) {
+        alert("Please enter a date in YYYY-MM-DD format.");
+        return;
+    }
+
+    const due = new Date(record.dueDate + "T00:00:00");
+    const returned = new Date(returnDate + "T00:00:00");
+
+    if (isNaN(returned.getTime()) ||
+        returned.toISOString().slice(0, 10) !== returnDate) {
+        alert("Please enter a valid return date.");
+        return;
+    }
+
+    if (returned < due && returnDate < record.borrowDate) {
+        alert("Return date cannot be before the borrowing date.");
+        return;
+    }
+
+    if (returnDate < record.borrowDate) {
+        alert("Return date cannot be before the borrowing date.");
+        return;
+    }
+
+    const fineRate = Number(
+        document.getElementById("fineRate").value
+    );
+
+    if (!Number.isFinite(fineRate) || fineRate < 0) {
+        alert("Please enter a valid non-negative fine rate.");
+        return;
+    }
+
+    const daysLate = Math.max(
+        0,
+        Math.floor((returned.getTime() - due.getTime()) / 86400000)
+    );
+
+    const fine = daysLate * fineRate;
+
+    document.getElementById("fineResult").textContent =
+        `${record.studentName} | Admission No: ${record.admissionNo} | ` +
+        `${record.bookName} | Days late: ${daysLate} | Fine: ₹${fine.toFixed(2)}`;
+
+    records = records.filter(r => r.id !== recordId);
+
+    saveData();
+    renderBooks();
+    renderRecords();
+
+    alert(
+        "Book returned successfully.\n" +
+        "Days late: " + daysLate + "\n" +
+        "Fine: ₹" + fine.toFixed(2)
+    );
+}
+
+renderBooks();
+renderRecords();
+</script>
 <script src="script.js"></script>
 </body>
 </html>
+
