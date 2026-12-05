@@ -1,150 +1,352 @@
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-body{
-    font-family: Arial, sans-serif;
-    background: #eaf4ff;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-.container{
-    width: 100%;
-    max-width: 550px;
-    background: black;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    overflow: hidden;
-}
-/*header*/
-.header{
-    background: #1976d2;
-    color: black;
-    text-align: center;
-    padding: 30px 20px;
-}
-.icon{
-    font-size: 45px;
-    margin-bottom: 8px;
-}
-.header h1{
-    font-size: 28px;
-    margin-bottom: 8px;
-}
-.header p{
-    font-size: 14px;
-}
-/*form*/
-.form{
-    padding: 30px;
-}
-label{
-    display: block;
-    font-weight: bold;
-    margin-bottom: 7px;
-    color: #333;
-}
-input{
-    width:100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 15px;
-    margin-bottom: 18px;
-    outline: none;
-}
-input:focus{
-    border-color: #1976d2;
-}
-/*Date*/
-.date-container{
-    display: flex;
-    gap:15px;
-}
-.date-container div{
-    width: 50%;
-}
-/*Buttons*/
-button{
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 8px;
-    background: #1976d2;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 5px;
-}
-button:hover{
-    background: #125ca5;
-}
-.reset-btn{
-    background: #777;
-    margin-top: 10px;
-}
-.reset-btn:hover{
-    background: #555;
-}
-/*Result*/
-.result{
-    margin: 0 30px 25px;
-    padding: 20px;
-    background: #f5f9ff;
-    border-radius: 12px;
-    border: 1px solid #d7e8fa;
-}
-.result h2{
-    text-align: center;
-    color: #1976d2;
-    margin-bottom: 20px;
-}
-.result p{
-    margin: 10px 0;
-    color: #444;
-}
-.result span{
-    float: right;
-    font-weight: bold;
-    color: #222;
-}
-/*Fine Box*/
-.fine-box{
-    text-align: center;
-    background: #fff3cd;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 15px;
-}
-.fine-box p{
-    margin: 0;
-    font-weight: bold;
-}
-.fine-box h3{
-    font-size: 30px;
-    color: #d68910;
-    margin-top: 5px;
-}
-/*status*/
-.status{
-    text-align: center;
-    font-weight: bold;
-    padding: 10px;
-    background: #d4edda;
-    color: #155724 !important;
-    border-radius: 8px;
-}
-/*footer*/
-footer{
-    text-align: center;
-    padding: 15px;
-    background: #f1f1f1;
-    color: #666;
-    font-size: 13px;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --secondary: #7c3aed;
+    --background: #f5f6ff;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #059669;
+    --shadow: 0 8px 30px rgba(45, 55, 100, 0.08);
 }
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 35px 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1180px;
+    margin: auto;
+}
+
+/* ========================================
+   2. MAIN HEADER
+======================================== */
+h1 {
+    text-align: center;
+    font-size: clamp(27px, 4vw, 39px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+.container > p.small {
+    text-align: center;
+    margin-bottom: 35px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #312e81;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ========================================
+   3. SEQUENTIAL SECTION CARDS
+======================================== */
+.card {
+    background: var(--white);
+    padding: 28px;
+    margin: 26px 0;
+    border: 1px solid #e9e9f5;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 35px rgba(45, 55, 100, 0.12);
+}
+
+/* Numbered section headings */
+.card:nth-of-type(1) h2::before {
+    content: "01";
+}
+
+.card:nth-of-type(2) h2::before {
+    content: "02";
+}
+
+.card:nth-of-type(3) h2::before {
+    content: "03";
+}
+
+.card:nth-of-type(4) h2::before {
+    content: "04";
+}
+
+.card h2::before {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #ede9fe;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* ========================================
+   4. FORM LABELS
+======================================== */
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin: 15px 0 7px;
+}
+
+/* ========================================
+   5. INPUTS AND SELECT BOXES
+======================================== */
+input,
+select {
+    width: 100%;
+    max-width: 500px;
+    min-height: 46px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: #fbfcff;
+    border: 1px solid #dbe2f0;
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+input:hover,
+select:hover {
+    border-color: #a5b4fc;
+}
+
+input:focus,
+select:focus {
+    background: var(--white);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.10);
+}
+
+/* ========================================
+   6. BUTTONS
+======================================== */
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 21px;
+    margin: 15px 6px 5px 0;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.20);
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(79, 70, 229, 0.28);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Return button */
+button.return-btn {
+    background: linear-gradient(135deg, #059669, #047857);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.18);
+}
+
+button.return-btn:hover {
+    box-shadow: 0 7px 18px rgba(5, 150, 105, 0.25);
+}
+
+/* ========================================
+   7. TABLE DESIGN
+======================================== */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: var(--white);
+}
+
+thead {
+    background: #eef2ff;
+}
+
+th {
+    color: #3730a3;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px 14px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px 14px;
+    font-size: 13px;
+    color: #475569;
+    border-bottom: 1px solid #edf0f7;
+    vertical-align: middle;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #f7f7ff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   8. MESSAGES AND FINE RESULT
+======================================== */
+.message {
+    margin-top: 15px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: #eef2ff;
+    color: #3730a3;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#fineResult {
+    margin-top: 15px;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #a7f3d0;
+    border-left: 5px solid var(--success);
+    background: #ecfdf5;
+    color: #065f46;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Helper text */
+.small {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* ========================================
+   9. RESPONSIVE DESIGN
+======================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .card {
+        padding: 19px 15px;
+        margin: 20px 0;
+        border-radius: 14px;
+    }
+
+    input,
+    select {
+        max-width: 100%;
+    }
+
+    button {
+        padding: 11px 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    h1 {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 15px 12px;
+    }
+
+    .card h2::before {
+        min-width: 31px;
+        height: 31px;
+    }
+}
+
+/* ========================================
+   10. ACCESSIBILITY
+======================================== */
+button:focus-visible {
+    outline: 3px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
